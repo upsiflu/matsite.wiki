@@ -9,12 +9,12 @@ see [Firebase Console](https://console.firebase.google.com/u/0/project/matsite-1
 The admin edits data. A service updates the database according to the edits. The visitors download the latest data from the database. We have some design considerations to inform the implementation:
 
 - What if the admin uses two tabs or two devices simultaneously?
- - (a) The latest save overrides everything
- - (b) Edits are accumulated from all sources in the order they arrive at the database
- - (c) Offline-first: Edits are intelligently merged when the admin goes online; otherwise local storage has a working draft.
+  - (a) The latest save overrides everything
+  - (b) Edits are accumulated from all sources in the order they arrive at the database
+  - (c) Offline-first: Edits are intelligently merged when the admin goes online; otherwise local storage has a working draft.
 - Does Elm need to inspect the edits?
- - (1) If no, we just render a `sync-hypertext` element that handles database synchronisation at its leaf.
- - (2) If yes, we are collecting edits in the global `update` loop and push them via a singleton `append-log` element.
+  - (1) If no, we just render a `sync-hypertext` element that handles database synchronisation at its leaf.
+  - (2) If yes, we are collecting edits in the global `update` loop and push them via a singleton `append-log` element.
 
 Preset articles are not synced. Custom articles are stored in plain Html, indexed by unique id. Every edit is immediately synced. The last overwrite 'wins' (a).
 
